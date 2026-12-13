@@ -425,6 +425,15 @@ $("tkind").addEventListener("click", e => { const b = e.target.closest(".chip");
   TK = b.dataset.v; [...$("tkind").children].forEach(x => x.classList.toggle("on", x === b)); renderTools(); });
 $("tq").addEventListener("input", renderTools);
 
+/* ---------- תווית מתחת לשם היוצר ----------
+   עמודה "תווית מקור" בגליון: ריקה = ברירת המחדל (צוות הדרכה ארצי / שיתופי מורים),
+   "ללא" = בלי תווית, כל טקסט אחר = מוצג במקום ברירת המחדל. */
+function srcLabel(it){
+  const v = String(it.label == null ? "" : it.label).trim();
+  if (/^(ללא|-|—|אין)$/.test(v)) return "";
+  if (v) return " · " + esc(v);
+  return it.src === "teachers" ? " · שיתופי מורים" : " · צוות הדרכה ארצי";
+}
 /* ---------- חלון פרטים ---------- */
 function openItem(id){
   const it = [...GAMES, ...TOOLS].find(x => x.id === id); if (!it) return;
@@ -437,7 +446,7 @@ function openItem(id){
     <div class="in"><h3>${esc(it.title)}</h3><div class="tags">${tags}</div>
       ${it.desc ? `<p>${esc(it.desc)}</p>` : ""}
       <div class="cr">${it.credit ? `נוצר ע״י: <b>${esc(it.credit)}</b>` : ""}${(it.extras || []).map(x => ` · ${esc(x.value)}`).join("")}
-        ${it.src === "teachers" ? " · שיתופי מורים" : " · צוות הדרכה ארצי"}</div>
+        ${srcLabel(it)}</div>
       ${it.src === "teachers" ? `<div class="tnote">${$("tnote").innerHTML}</div>` : ""}
       ${link ? `<a class="go" href="${esc(link)}" target="_blank" rel="noopener">${it.pdf ? "פתיחת הקובץ" : "לפתיחה"} ←</a>` : ""}</div>`;
   $("ov").classList.add("on");
