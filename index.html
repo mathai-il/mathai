@@ -188,7 +188,8 @@ const SITE_URL = "https://sites.google.com/hityash.org.il/mathai/";
     .logo img{height:40px} .logo small{font-size:13px}
     nav{position:sticky;top:67px;bottom:auto;justify-content:center;gap:8px;padding:8px 20px;border-top:0;border-bottom:1px solid #e4def9;
       box-shadow:0 4px 14px rgba(19,41,79,.06);background:rgba(255,255,255,.96);z-index:4}
-    nav a{flex:0 0 290px;white-space:nowrap;flex-direction:row;gap:8px;font-size:15px;padding:9px 20px;border-radius:999px;justify-content:center}
+    nav a{flex:1 1 0;max-width:290px;min-width:0;white-space:normal;line-height:1.2;text-align:center;flex-direction:row;gap:6px;font-size:clamp(12.5px,1.2vw,15px);padding:9px clamp(8px,1.2vw,20px);border-radius:999px;justify-content:center}
+    nav{gap:clamp(4px,.6vw,8px)!important;padding-left:clamp(8px,1.5vw,20px)!important;padding-right:clamp(8px,1.5vw,20px)!important}
     nav a span br{display:none}
     nav a svg{width:21px;height:21px}
     main{max-width:1240px;padding:20px 28px 10px}
