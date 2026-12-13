@@ -425,9 +425,6 @@ $("tkind").addEventListener("click", e => { const b = e.target.closest(".chip");
   TK = b.dataset.v; [...$("tkind").children].forEach(x => x.classList.toggle("on", x === b)); renderTools(); });
 $("tq").addEventListener("input", renderTools);
 
-/* ---------- תווית מתחת לשם היוצר ----------
-   עמודה "תווית מקור" בגליון: ריקה = ברירת המחדל (צוות הדרכה ארצי / שיתופי מורים),
-   "ללא" = בלי תווית, כל טקסט אחר = מוצג במקום ברירת המחדל. */
 function srcLabel(it){
   const v = String(it.label == null ? "" : it.label).trim();
   if (/^(ללא|-|—|אין)$/.test(v)) return "";
