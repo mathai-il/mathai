@@ -217,7 +217,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
     nav{gap:clamp(4px,.6vw,8px)!important;padding-left:clamp(8px,1.5vw,20px)!important;padding-right:clamp(8px,1.5vw,20px)!important}
     nav a span br{display:none}
     nav a svg{width:21px;height:21px}
-    main{max-width:1240px;padding:20px 28px 10px}
+    main{max-width:1600px;padding:20px 32px 10px}
     .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
     .card{transition:transform .15s,box-shadow .15s}
     .card:hover,.tool:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(59,111,216,.14)}
@@ -245,6 +245,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   }
   @media (min-width:900px){ .res{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px} .rc:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(59,111,216,.14)} }
   @media (min-width:1300px){ .grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+  @media (min-width:1600px){ .grid{grid-template-columns:repeat(6,minmax(0,1fr))} #tlist{grid-template-columns:repeat(4,minmax(0,1fr))} #wlist{grid-template-columns:repeat(3,minmax(0,1fr))} }
 </style>
 </head>
 <body>
@@ -396,7 +397,9 @@ function buildGameFilters(){
   $("ggrade").hidden = grades.length < 2; $("gcat").hidden = !cats.length;
 }
 function gameCard(it){
-  const tags = levelLabel(it.level) ? `<span class="tag">${esc(levelLabel(it.level))}</span>` : "";
+  const sl = it.src === "teachers" ? "" : srcLabel(it).replace(/^ · /, "");
+  const tags = (levelLabel(it.level) ? `<span class="tag">${esc(levelLabel(it.level))}</span>` : "")
+             + (sl ? `<span class="tag g">${sl}</span>` : "");
   return `<button class="card" data-id="${esc(it.id)}"><div class="img">${imgHTML(it)}${it.type ? `<span class="badge">${esc(it.type)}</span>` : ""}</div>
     <div class="cb"><h3>${esc(it.title)}</h3>${it.credit ? `<div class="by">${esc(it.credit)}</div>` : ""}<div class="tags">${tags}</div></div></button>`;
 }
