@@ -132,6 +132,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   .tool .tt{display:flex;align-items:center;gap:6px;margin-bottom:4px}
   .kind{font-size:11.5px;font-weight:800;padding:2px 9px;border-radius:999px}
   .tool h3{margin:0;font-size:15px;font-weight:700;color:var(--navy)}
+  .tool .tc{font-size:12.5px;color:var(--muted);margin-top:2px}
   .tool p{margin:3px 0 0;font-size:13px;color:var(--muted);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 
   /* וובינרים */
@@ -443,7 +444,7 @@ function renderTools(){
     (!q || [t.title, t.desc, t.topic, t.credit, t.kind, t.cats.join(" ")].join(" ").toLowerCase().includes(q)));
   $("tlist").innerHTML = list.length ? list.map(t => { const [c, bg] = colOf(t.kind);
     return `<button class="tool" data-id="${esc(t.id)}" style="--k:${c}"><div class="tt"><span class="kind" style="color:${c};background:${bg}">${esc(t.kind)}</span>
-      ${t.src === "staff" ? `<span class="tag g">צוות הדרכה ארצי</span>` : ""}</div><h3>${esc(t.title)}</h3>${t.desc ? `<p>${esc(t.desc)}</p>` : ""}</button>`; }).join("")
+      ${t.src === "staff" ? `<span class="tag g">צוות הדרכה ארצי</span>` : ""}</div><h3>${esc(t.title)}</h3>${t.credit ? `<div class="tc">${esc(t.credit)}</div>` : ""}${t.desc ? `<p>${esc(t.desc)}</p>` : ""}</button>`; }).join("")
     : `<div class="msg">${TOOLS.length ? "לא נמצאו כלים מתאימים." : "בקרוב יתווספו כאן כלים 💡"}</div>`;
 }
 $("tkind").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return;
