@@ -99,6 +99,8 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   .search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);width:19px;height:19px;stroke:#8a93c0;fill:none;stroke-width:2}
   .seg{display:flex;background:#e2e4f6;border-radius:12px;padding:3px;margin-bottom:10px}
   .seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:10px;font-size:13.5px;color:var(--muted);cursor:pointer}
+  .seg button[data-v="all"]{flex:0 0 20%}
+  .seg button[data-v="staff"]{flex:1.6 1 0}
   .seg button.on{background:#fff;color:var(--navy);font-weight:700;box-shadow:0 2px 6px rgba(19,41,79,.08)}
   .chips{display:flex;gap:7px;overflow-x:auto;padding:1px 1px 8px;margin:0 -12px 4px;padding-inline:12px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
@@ -287,7 +289,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="gq" type="search" placeholder="חיפוש אפליקציה, משחק או נושא…"></label>
     <div class="seg" id="gsrc">
-      <button data-v="all" class="on">הכל</button><button data-v="staff">צוות הדרכה ארצי</button><button data-v="teachers">שיתופי מורים</button>
+      <button data-v="all" class="on">הכל</button><button data-v="staff">צוות הדרכה ארצי ומחוזי</button><button data-v="teachers">שיתופי מורים</button>
     </div>
     <div class="tnote" id="tnote" hidden><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.5A3.8 3.8 0 0 1 12 8a3.8 3.8 0 0 1 7 2.5C19 15.6 12 20 12 20z"/></svg>
       <span>החומרים הם פרי יצירתם של מורים ואינם חומרי הדרכה רשמיים, האחריות על תוכנם היא של המורים המשתפים</span></div>
