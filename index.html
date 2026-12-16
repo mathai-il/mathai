@@ -59,6 +59,17 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   .share svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 
 
+
+  /* כותרת לגוגל (לא נראית) ופסקת "על מתמטיקה +" */
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .about{margin:26px 0 6px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;line-height:1.7}
+  .about summary{cursor:pointer;font-size:13.5px;font-weight:700;color:var(--navy);list-style-position:inside}
+  .about p{margin:6px 0 0}
+  @media (min-width:900px){
+    #v-games .about{grid-column:1/-1;order:3;max-width:860px;width:100%;justify-self:center;margin-top:34px;padding:18px 4px 0}
+    .about summary{list-style:none;cursor:default;pointer-events:none;font-size:15px;margin-bottom:2px}
+    .about summary::-webkit-details-marker{display:none}
+  }
   /* יצירת קשר – רק בלשונית משאבים */
   .contact{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:0 0 6px;font-size:13px;color:var(--muted)}
   .contact svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -272,6 +283,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   <!-- אפליקציות ומשחקים -->
   <section class="view" id="v-games">
     <img class="banner" src="banner.jpg" alt="מתמטיקה + – מרחב למידה והדרכה">
+    <h1 class="vh">מתמטיקה + – משחקים, אפליקציות וחומרי הוראה במתמטיקה</h1>
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input id="gq" type="search" placeholder="חיפוש אפליקציה, משחק או נושא…"></label>
     <div class="seg" id="gsrc">
@@ -282,6 +294,11 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
     <div class="chips" id="glev"></div>
     <div class="row2"><select class="sel" id="gcat"></select><select class="sel" id="ggrade"></select><span class="count" id="gcount"></span></div>
     <div class="grid" id="ggrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+      <details class="about" id="about" open>
+      <summary>על מתמטיקה +</summary>
+      <p>מתמטיקה + הוא מרחב דיגיטלי ומאגר משאבים למורי מתמטיקה. באתר תמצאו משחקים לימודיים במתמטיקה, אפליקציות ויישומונים, חדרי בריחה, פעילויות דסמוס, מצגות ודפי עבודה ל־3, 4 ו־5 יחידות לימוד, לצד כלים לשילוב בינה מלאכותית בהוראת המתמטיקה והקלטות של וובינרים ועוד.</p>
+      <p>החומרים מגיעים מצוות ההדרכה הארצי וממורים מכל הארץ.</p>
+    </details>
   </section>
 
   <!-- כלי AI -->
@@ -603,6 +620,13 @@ if ("serviceWorker" in navigator) addEventListener("load", () => navigator.servi
   const mq = matchMedia("(min-width:900px)");
   const place = () => { if (mq.matches) top.insertBefore(nav, share); else top.after(nav); };
   place(); mq.addEventListener ? mq.addEventListener("change", place) : mq.addListener(place);
+})();
+
+/* "על מתמטיקה +": פתוח במחשב, מקופל בטלפון */
+(function(){
+  const d = document.getElementById("about"), mq = matchMedia("(min-width:900px)");
+  const set = () => { d.open = mq.matches; };
+  set(); mq.addEventListener ? mq.addEventListener("change", set) : mq.addListener(set);
 })();
 </script>
 </body>
