@@ -121,7 +121,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   .tnote[hidden]{display:none}
   .tnote svg{flex:0 0 auto;width:16px;height:16px;margin-top:1px;stroke:#7b5ce0;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .sheet .tnote{margin:0 0 14px}
-  .tnote.pub{gap:9px;font-size:14px;line-height:1.5;font-weight:700;color:#7a3e00;background:#fff4e0;border:1.5px solid #f2b45a;padding:10px 12px}
+  .tnote.pub{width:fit-content;max-width:100%;gap:9px;font-size:14px;line-height:1.5;font-weight:700;color:#7a3e00;background:#fff4e0;border:1.5px solid #f2b45a;padding:10px 12px}
   .tnote.pub svg{width:20px;height:20px;stroke:#d97a00;stroke-width:2.2;margin-top:1px}
   .ph:not(.pdf){font-size:46px}
   .count{font-size:13px;color:var(--muted);white-space:nowrap}
@@ -248,6 +248,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
     #v-games:not([hidden]){display:grid;grid-template-columns:auto auto minmax(0,1fr);column-gap:14px;align-items:center}
     #v-games .banner,#v-games .search,#v-games .grid{grid-column:1/-1}
     #v-games .tnote{grid-column:1/-1;order:1;margin-top:-4px}
+    #v-games .tnote.pub{justify-self:start}
     #v-games .seg{grid-column:1/-1;justify-self:stretch;display:flex}
     #v-games .seg button{flex:1 1 0;font-size:14px;padding:8px 12px}
     #v-games:not([hidden]){grid-template-columns:auto minmax(0,1fr)!important}
