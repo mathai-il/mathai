@@ -114,6 +114,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
   }
   .chip.on{background:var(--grad);border-color:transparent;color:#fff;font-weight:700}
   .row2{display:flex;gap:8px;align-items:center;margin-bottom:10px}
+  @media (max-width:899px){ #v-games .row2{flex-wrap:wrap;gap:6px} #v-games .row2 .sel{font-size:13px;padding:8px 8px} #v-games .row2 .count{flex:0 0 100%;text-align:start;margin-top:-2px} }
   .sel{flex:1;min-width:0;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid #d6d0f5;background:#fff;color:var(--navy)}
   .sel.on{border-color:var(--purple);color:var(--purple);font-weight:700;background:#f4f0ff}
   .tnote{display:flex;width:fit-content;max-width:100%;gap:7px;align-items:flex-start;font-size:12.5px;line-height:1.45;font-weight:700;color:#4a3f86;background:#f4f0ff;
@@ -311,7 +312,7 @@ const WEBINARS_SHEET_ID = "1_DvLfByS8dIWHOeI65pOPf4S8DPHOBA9AcMgGd8fRa4";
     <div class="tnote pub" id="pnote" hidden><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.5"/></svg>
       <span>החומרים באחריות הגופים המפרסמים ואינם חומרי הדרכה רשמיים. האחריות על תוכנם היא של הגוף המפרסם.</span></div>
     <div class="chips" id="glev"></div>
-    <div class="row2"><select class="sel" id="gcat"></select><select class="sel" id="ggrade"></select><span class="count" id="gcount"></span></div>
+    <div class="row2"><select class="sel" id="gcat"></select><select class="sel" id="gtype"></select><select class="sel" id="ggrade"></select><span class="count" id="gcount"></span></div>
     <div class="grid" id="ggrid"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
       <details class="about" id="about" open>
       <summary>על מתמטיקה +</summary>
@@ -420,7 +421,7 @@ function loadAll(){
 }
 
 /* ---------- אפליקציות ומשחקים ---------- */
-const G = { src: "all", lev: "הכל", cat: "הכל", grade: "הכל" };
+const G = { src: "all", lev: "הכל", cat: "הכל", type: "הכל", grade: "הכל" };
 function buildGameFilters(){
   const levs = ["הכל", ...LEVELS.filter(l => GAMES.some(it => it.pages.includes(l)))];
   $("glev").innerHTML = levs.map(l => `<button class="chip${l === G.lev ? " on" : ""}" data-v="${esc(l)}">${l === "הכל" ? "כל הרמות" : esc(l)}</button>`).join("");
@@ -431,6 +432,10 @@ function buildGameFilters(){
   $("ggrade").innerHTML = `<option value="הכל">כל הכיתות</option>` + grades.map(g => `<option>${esc(g)}</option>`).join("");
   $("ggrade").value = grades.includes(G.grade) ? G.grade : "הכל";
   $("ggrade").hidden = grades.length < 2; $("gcat").hidden = !cats.length;
+  const types = [...new Set(GAMES.map(it => it.type).filter(Boolean))].sort((a, b) => a.localeCompare(b, "he"));
+  $("gtype").innerHTML = `<option value="הכל">${matchMedia("(max-width:899px)").matches ? "כל הסוגים" : "כל סוגי החומרים"}</option>` + types.map(t => `<option>${esc(t)}</option>`).join("");
+  $("gtype").value = types.includes(G.type) ? G.type : "הכל";
+  $("gtype").hidden = types.length < 2;
 }
 function gameCard(it){
   const sl = it.src === "teachers" ? "" : it.src === "pub" ? esc(it.credit || "גופים חיצוניים") : srcLabel(it).replace(/^ · /, "");
@@ -445,6 +450,7 @@ function renderGames(){
     (G.src === "all" || it.src === G.src) &&
     (G.lev === "הכל" || it.pages.includes(G.lev)) &&
     (G.cat === "הכל" || it.cats.includes(G.cat)) &&
+    (G.type === "הכל" || it.type === G.type) &&
     (G.grade === "הכל" || split(it.grade).includes(G.grade) || /לכל/.test(it.grade || "")) &&
     (!q || [it.title, it.desc, it.topic, it.cats.join(" "), it.level, it.grade, it.type, it.credit, (it.extras || []).map(x => x.value).join(" ")]
             .join(" ").toLowerCase().includes(q)));
@@ -455,8 +461,8 @@ $("gsrc").addEventListener("click", e => { const b = e.target.closest("button");
   G.src = b.dataset.v; [...$("gsrc").children].forEach(x => x.classList.toggle("on", x === b)); $("tnote").hidden = G.src !== "teachers"; $("pnote").hidden = G.src !== "pub"; renderGames(); });
 $("glev").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return;
   G.lev = b.dataset.v; [...$("glev").children].forEach(x => x.classList.toggle("on", x === b)); renderGames(); });
-["gcat", "ggrade"].forEach(id => $(id).addEventListener("change", e => {
-  G[id === "gcat" ? "cat" : "grade"] = e.target.value; e.target.classList.toggle("on", e.target.value !== "הכל"); renderGames(); }));
+["gcat", "gtype", "ggrade"].forEach(id => $(id).addEventListener("change", e => {
+  G[{ gcat: "cat", gtype: "type", ggrade: "grade" }[id]] = e.target.value; e.target.classList.toggle("on", e.target.value !== "הכל"); renderGames(); }));
 $("gq").addEventListener("input", renderGames);
 
 /* ---------- כלי AI ---------- */
